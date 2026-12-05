@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
@@ -5,7 +6,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "tools" / "raw"
 OUT = ROOT / "assets" / "art"
-WIDTHS = {"trail": 1500, "hotpot": 900, "desk": 900, "gym": 900, "fan": 900}
+WIDTHS = {"trail": 1500, "hotpot": 900, "desk": 900, "gym": 900, "fan": 900, "editing": 900, "hike": 900}
 WHITE, PAD = 240, 16
 
 
@@ -28,5 +29,5 @@ def prep(name):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for name in WIDTHS:
+for name in sys.argv[1:] or WIDTHS:
     prep(name)

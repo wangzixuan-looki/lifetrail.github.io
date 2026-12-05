@@ -4,65 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LifeTrail</title>
-<meta name="description" content="LifeTrail benchmarks multimodal memory, personalization, and proactive assistance over months of real-world life records from more than 150 users.">
+<meta name="description" content="LifeTrail benchmarks multimodal memory, personalization, and proactive assistance over up to three months of real-world life records from more than 150 users.">
 <meta name="theme-color" content="#f8f6f1">
-<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://wangzixuan-looki.github.io/lifetrail.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LifeTrail">
-<meta property="og:description" content="Benchmarking multimodal memory, personalization, and proactive assistance over long-horizon real-world life traces.">
+<meta property="og:title" content="LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces">
+<meta property="og:description" content="1,327 questions over months of real life records from more than 150 users. Retrieving the relevant records is the main bottleneck of personal agent systems.">
+<meta property="og:url" content="https://wangzixuan-looki.github.io/lifetrail.github.io/">
+<meta property="og:image" content="https://wangzixuan-looki.github.io/lifetrail.github.io/assets/art/trail.webp">
+<meta name="citation_title" content="LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces">
+<meta name="citation_author" content="Wang, Zixuan">
+<meta name="citation_author" content="Yue, Dayu">
+<meta name="citation_author" content="Gui, Yilin">
+<meta name="citation_author" content="Zhou, Yufeng">
+<meta name="citation_author" content="Liu, Bocong">
+<meta name="citation_author" content="Liu, Miao">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_pdf_url" content="https://wangzixuan-looki.github.io/lifetrail.github.io/assets/LifeTrail.pdf">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Cpath d='M5 21c5-7 8 4 12-3s6-6 10-8' fill='none' stroke='%23c5502b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme = localStorage.getItem('lt-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Manrope:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="skip-link" href="#introduction">Skip to content</a>
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
-  <symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 7h5v5H7c0 2 1 3 3 4M14 7h5v5h-3c0 2 1 3 3 4"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
-  <symbol id="i-bracket" viewBox="0 0 24 24"><path d="M3 10V3h7"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 100-8 4 4 0 000 8z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4zM8 9h8M8 12h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 1112 0c0 5-6 11-6 11zM12 12a2 2 0 100-4 2 2 0 000 4z"/></symbol>
 </svg>
 
-<header class="site-header">
-  <a class="brand" href="#top" aria-label="LifeTrail, home">
+<header class="top">
+  <a class="brand" href="#top" aria-label="LifeTrail, top of page">
     <img src="assets/logos/looki.png" alt="Looki" class="brand-logo">
-    <span class="brand-sep"></span>
-    <span>LifeTrail</span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="wordmark">LifeTrail</span>
   </a>
-  <nav class="top-nav" aria-label="Sections">
-    <a href="#example">Example</a>
-    <a href="#tasks">Capabilities</a>
-    <a href="#findings">Findings</a>
-    <a href="#board">Leaderboard</a>
-    <a class="nav-cta" href="assets/LifeTrail.pdf" target="_blank" rel="noopener">Paper</a>
+  <nav class="nav" aria-label="Project links">
+    <a href="assets/LifeTrail.pdf" target="_blank" rel="noopener">Paper</a>
+    <a href="#results">Results</a>
+    <a href="#citation">BibTeX</a>
+    <button class="theme-btn" type="button" aria-label="Switch color theme">light</button>
   </nav>
-  <div class="progress" aria-hidden="true"><i></i></div>
 </header>
 
-<main id="top">
+<main class="post-page" id="top">
+<article class="post">
 
-<header class="hero">
-  <h1 class="rise" style="--d:0">Life<span>Trail</span></h1>
-  <p class="dek rise" style="--d:1">Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces</p>
-  <p class="byline rise" style="--d:2">
-    <span>Zixuan Wang<sup>1,2,*</sup></span>
-    <span>Dayu Yue<sup>2</sup></span>
-    <span>Yilin Gui<sup>2</sup></span>
-    <span>Yufeng Zhou<sup>1</sup></span>
-    <span>Bocong Liu<sup>2,‡</sup></span>
-    <span>Miao Liu<sup>1,†</sup></span>
-  </p>
-  <p class="affil rise" style="--d:2"><span><sup>1</sup>Tsinghua University</span><span><sup>2</sup>Looki Tech Limited</span></p>
-  <p class="affil-note rise" style="--d:2"><sup>*</sup>Work done during an internship at Looki AI. <sup>†‡</sup>Corresponding authors.</p>
-  <p class="hero-links rise" style="--d:3">
-    <a class="btn primary" href="assets/LifeTrail.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Paper</a>
-    <span class="btn soon"><svg class="ic"><use href="#i-code"/></svg>Code<em>soon</em></span>
-    <span class="btn soon"><svg class="ic"><use href="#i-db"/></svg>Dataset<em>soon</em></span>
-  </p>
+<header class="post-head">
+  <h1>LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces</h1>
+  <dl class="credits">
+    <dt>Authors</dt>
+    <dd class="authors">
+      <span class="author">Zixuan Wang<sup>1,2,*</sup></span>,
+      <span class="author">Dayu Yue<sup>1</sup></span>,
+      <span class="author">Yilin Gui<sup>1</sup></span>,
+      <span class="author">Yufeng Zhou<sup>2</sup></span>,
+      <span class="author">Bocong Liu<sup>1,‡</sup></span>,
+      <span class="author">Miao Liu<sup>2,†</sup></span>
+    </dd>
+    <dt>Affiliations</dt>
+    <dd>
+      <ul class="affils">
+        <li><img class="affil-icon mono" src="assets/logos/affil_looki.png" alt=""><sup>1</sup>Looki Tech Limited</li>
+        <li><img class="affil-icon" src="assets/logos/affil_tsinghua.png" alt=""><sup>2</sup>Tsinghua University</li>
+      </ul>
+      <span class="note">* During an internship at Looki AI · ‡† Corresponding authors</span>
+    </dd>
+    <dt>Links</dt>
+    <dd class="links">
+      <a href="assets/LifeTrail.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Paper (PDF)</a>
+      <a href="#citation"><svg class="ic"><use href="#i-quote"/></svg>BibTeX</a>
+    </dd>
+  </dl>
 </header>
 
 <figure class="stage" id="stage">
@@ -73,106 +98,355 @@
     <span class="future">held-out<br>future</span>
   </div>
   <div class="months" aria-hidden="true"><span style="--at:0">Jul 15</span><span style="--at:18.9">Aug</span><span style="--at:53.3">Sep</span><span style="--at:86.7">Oct</span><span>Oct 13</span></div>
-  <figcaption>A model sees only the records before the anchor time of a question. Move the pointer over the trail to shift it.</figcaption>
+  <figcaption>Every LifeTrail question fixes an anchor time, and a model may use only the records that end before it. Move the pointer along the trail to shift the anchor.</figcaption>
+  <div class="stats" aria-label="Key numbers">
+    <div><b data-count="180" data-suffix="k+">180k+</b><span>life records</span></div>
+    <div><b data-count="250" data-suffix="k+">250k+</b><span>photos</span></div>
+    <div><b data-count="154">154</b><span>users</span></div>
+    <div><b data-count="91">91</b><span>days at most</span></div>
+    <div><b data-count="1327">1,327</b><span>questions</span></div>
+  </div>
 </figure>
 
-<section class="stats rv" aria-label="Key numbers">
-  <div><b data-count="180" data-suffix="k+">0</b><span>life records</span></div>
-  <div><b data-count="154">0</b><span>users</span></div>
-  <div><b data-count="3">0</b><span>months of history</span></div>
-  <div><b data-count="1327">0</b><span>questions</span></div>
-</section>
-
-<article class="post">
-
-<section id="why">
-  <p class="lead rv">Personal assistants now act for a user over weeks and months. They must recall the user's past, follow how preferences change, and decide when to step in.</p>
-  <p class="rv">We collect <b>LifeAtlas</b>, more than 180k multimodal life records with photos, audio transcripts, locations, and assistant chats, from more than 150 users who wore a lifelogging camera for up to three months. On top of it we build <b>LifeTrail</b>, 1,327 multiple-choice questions across 16 tasks in four capabilities. Every question allows only records before its anchor time, and every released question passes cross-model validation and human review.</p>
-</section>
-
-<section id="example">
-  <p class="kicker rv">One trail, one question</p>
-  <h2 class="rv">A request that was right in August is wrong in October</h2>
-  <figure class="story rv">
-    <svg class="story-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path class="stroke" pathLength="1" d="M6 22C115 8 235 36 349 22S585 8 692 22s210 14 308-2"/></svg>
-    <div class="stop a" style="--d:1">
-      <i class="pin"></i><b>Aug 10</b>
-      <p>Alex asks for <mark>storyboard suggestions</mark> in the Crayon Shin-chan style.</p>
-    </div>
-    <div class="stop b" style="--d:3">
-      <i class="pin"></i><b>Aug 15</b>
-      <p>Alex <mark>no longer wants</mark> videos in the Crayon Shin-chan style.</p>
-    </div>
-    <div class="stop c" style="--d:5">
-      <i class="pin"></i><b>Oct 13</b>
-      <p class="q">“Before making another video for me, what should you remember about my latest Shin-chan style request?”</p>
-    </div>
-    <div class="answers">
-      <div class="ans bad" style="--d:7"><svg class="ic"><use href="#i-x"/></svg><p>“I still want videos to keep using Shin-chan storyboards and colors.”<span>All three RAG-based answer models, from the Aug 10 record</span></p></div>
-      <div class="ans ok" style="--d:8"><svg class="ic"><use href="#i-check"/></svg><p>“I no longer want videos to keep using the Shin-chan anime style.”<span>Reference answer, from the Aug 15 record</span></p></div>
-    </div>
-  </figure>
-</section>
-
-<section id="tasks">
-  <p class="kicker rv">Four capabilities</p>
-  <h2 class="rv">Sixteen tasks over the same histories</h2>
-  <div class="caps" id="caps"></div>
-</section>
-
-<section id="engine">
-  <p class="kicker rv">Agentic data engine</p>
-  <h2 class="rv">Every question is grounded in records, cross-validated, and reviewed by people</h2>
-  <ol class="steps rv">
-    <li style="--d:0"><b>Sample</b><span>Task-specific samplers draw evidence packets from the records before an anchor time.</span></li>
-    <li style="--d:1"><b>Write</b><span>With human-written seed questions as examples, an agent writes a first-person question with verbatim evidence quotes.</span></li>
-    <li style="--d:2"><b>Verify</b><span>Local checks, a blind review, two other models, and a counter-evidence audit filter every candidate.</span></li>
-    <li style="--d:3"><b>Review</b><span>Users endorse the personalization and proactive questions built from their own records. Engineers check the memory and grounding questions.</span></li>
+<nav class="post-rail" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li class="rail-group"><a href="#introduction">Introduction</a></li>
+    <li class="rail-group"><a href="#lifeatlas">LifeAtlas</a></li>
+    <li class="rail-group"><a href="#benchmark">Benchmark</a>
+      <div class="rail-subs"><ol>
+        <li><a href="#task-definition">Task definition</a></li>
+        <li><a href="#capabilities">Four capabilities</a></li>
+        <li><a href="#comparison">Related benchmarks</a></li>
+      </ol></div></li>
+    <li class="rail-group"><a href="#engine">Data engine</a>
+      <div class="rail-subs"><ol>
+        <li><a href="#sampling">Evidence sampling</a></li>
+        <li><a href="#verification">Verification</a></li>
+        <li><a href="#selection">Selection</a></li>
+      </ol></div></li>
+    <li class="rail-group"><a href="#results">Experiments</a>
+      <div class="rail-subs"><ol>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#main-results">Main results</a></li>
+        <li><a href="#hard">LifeTrail-Hard</a></li>
+        <li><a href="#effort">Effort and tools</a></li>
+        <li><a href="#per-type">Per-type results</a></li>
+      </ol></div></li>
+    <li class="rail-group"><a href="#limitations">Limitations</a></li>
+    <li class="rail-group"><a href="#conclusion">Conclusion</a></li>
+    <li class="rail-group"><a href="#references">References</a></li>
+    <li class="rail-group"><a href="#citation">Citation</a></li>
   </ol>
-</section>
+</nav>
 
-<section id="findings">
-  <p class="kicker rv">Findings</p>
-  <h2 class="rv">Finding the right records is the main bottleneck</h2>
-  <p class="rv">Three memory systems (A-MEM, Mem0, MemFit) and four RAG methods answer all 1,327 questions with three answer models, between a no-evidence lower bound and a gold-evidence upper bound.</p>
-  <div class="finds">
-    <div class="find rv" style="--d:0"><b>15+</b><span>points below gold evidence</span><p>A-MEM or Mem0 gives the highest overall accuracy for every answer model, yet every memory and RAG method stays at least 15 points below gold evidence.</p></div>
-    <div class="find rv" style="--d:1"><b>8–16</b><span>points from the answer model</span><p>GPT-6 Luna with medium thinking exceeds both flash models by 8 to 16 points under every memory and non-agentic RAG method. Agentic RAG is the only method on which it does not lead.</p></div>
-    <div class="find rv" style="--d:2"><b>16–31</b><span>points on updated facts</span><p>A-MEM and Mem0 organize the history before a question arrives and exceed Agentic RAG by 16 to 31 points on updated facts. Against reranked Multimodal RAG, Agentic RAG gains on recall and visual grounding and loses on personalization.</p></div>
-    <div class="find rv" style="--d:3"><b>&lt;36.1%</b><span>chance level</span><p>On proactive inference, two of three answer models stay below chance even with gold evidence. Thinking at xhigh raises the proactive accuracy of Qwen3.8-Flash by 26.9 points.</p></div>
+<div class="post-body">
+
+<section>
+<h2 id="introduction">Introduction</h2>
+<p>Personal AI assistants are moving from answering isolated requests to acting for a user over weeks and months. Agents built on frontier models now search large personal archives, call tools, and plan multi-step actions<sup class="cite" data-cite="yao2023react,li2025searcho1"><a href="#ref-yao2023react">1</a>,<a href="#ref-li2025searcho1">2</a></sup>, and memory systems give them persistent state across sessions<sup class="cite" data-cite="packer2023memgpt,chhikara2025mem0,xu2025amem,piehl2026memfit"><a href="#ref-packer2023memgpt">3</a>,<a href="#ref-chhikara2025mem0">4</a>,<a href="#ref-xu2025amem">5</a>,<a href="#ref-piehl2026memfit">6</a></sup>. Useful assistance in this setting requires recalling events from the user's past, tracking how their preferences change, and deciding when an intervention would help<sup class="cite" data-cite="chen2024videollmonline,lu2025proactiveagent,liao2026proactegomem"><a href="#ref-chen2024videollmonline">7</a>,<a href="#ref-lu2025proactiveagent">8</a>,<a href="#ref-liao2026proactegomem">9</a></sup>. Comparing such systems requires longitudinal records of daily life.</p>
+<p>Wearable lifelogging cameras capture everyday experience through first-person photos and audio<sup class="cite" data-cite="gemmell2006mylifebits,gurrin2014lifelogging,grauman2022ego4d,yang2025egolife"><a href="#ref-gemmell2006mylifebits">10</a>,<a href="#ref-gurrin2014lifelogging">11</a>,<a href="#ref-grauman2022ego4d">12</a>,<a href="#ref-yang2025egolife">13</a></sup>. Organized into records of conversations, places, and recurring activities, these data show how a user's preferences and intentions evolve, including cases where newer information contradicts an earlier request (<a class="xref" href="#fig-story">Figure 1</a>).</p>
+
+<figure class="post-figure story" id="fig-story">
+  <div class="story-grid">
+    <img class="story-art" src="assets/art/editing.webp" alt="Painting of a person editing a video at a desk under pinned storyboard sheets" loading="lazy">
+    <div class="story-qa">
+      <p class="story-ask"><span class="who">Asked on Oct 13</span>“Before making another video for me, what should you remember about my latest Shin-chan style request?”</p>
+      <div class="ans bad"><svg class="ic"><use href="#i-x"/></svg><p>C: I <em>still want</em> videos to keep using both Shin-chan storyboards and colors.<span>All three answer models with RAG-based retrieval, from the Aug 10 record</span></p></div>
+      <div class="ans ok"><svg class="ic"><use href="#i-check"/></svg><p>D: I <em>no longer want</em> videos to keep using the Shin-chan anime style.<span>Reference answer, from the Aug 15 record</span></p></div>
+    </div>
   </div>
+  <div class="story-line">
+    <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path class="stroke" pathLength="1" d="M4 14C120 4 240 22 360 13S600 4 720 13s190 10 276-2"/></svg>
+    <div class="stop old"><b>Aug 10</b><span class="tag">withdrawn</span><p>Hoping to obtain storyboard suggestions in the Crayon Shin-chan style.</p></div>
+    <div class="stop new"><b>Aug 15</b><span class="tag">current</span><p>The user no longer wants the video to maintain the Crayon Shin-chan anime style.</p></div>
+    <div class="stop now"><b>Oct 13</b><span class="tag">anchor time</span><p>The question is asked. Only records before this moment are visible.</p></div>
+  </div>
+  <figcaption><span class="no" data-no="fig-story">Figure 1.</span> <b>A record that was right when it was made.</b> A user asks for cartoon-style storyboards on August 10 and withdraws the request five days later. Two months later, the user asks what to keep in mind before the next video. With RAG-based retrieval, all three answer models select the withdrawn request, so a correct record leads to a wrong personalized answer once the later change is overlooked.</figcaption>
+</figure>
+
+<p>Existing benchmarks evaluate different parts of this problem. Dialogue-memory benchmarks emphasize recall and temporal reasoning over text interaction histories<sup class="cite" data-cite="maharana2024locomo,wu2025longmemeval,du2024perltqa"><a href="#ref-maharana2024locomo">14</a>,<a href="#ref-wu2025longmemeval">15</a>,<a href="#ref-du2024perltqa">16</a></sup>, personalization benchmarks often rely on synthetic user profiles<sup class="cite" data-cite="jiang2025personamem,jiang2026personamemv3,nie2026personavlm"><a href="#ref-jiang2025personamem">17</a>,<a href="#ref-jiang2026personamemv3">18</a>,<a href="#ref-nie2026personavlm">19</a></sup>, and egocentric benchmarks focus on visual understanding of first-person recordings<sup class="cite" data-cite="mangalam2023egoschema,chandrasegaran2024hourvideo,yang2025egolife,chen2026egomonth"><a href="#ref-mangalam2023egoschema">20</a>,<a href="#ref-chandrasegaran2024hourvideo">21</a>,<a href="#ref-yang2025egolife">13</a>,<a href="#ref-chen2026egomonth">22</a></sup>. Most of them rely on chat histories, synthetic profiles, or short recordings rather than months of real everyday experience, and they evaluate each capability in isolation, on different histories.</p>
+<p>We collect <strong>LifeAtlas</strong>, more than 180k multimodal life records from more than 150 users who wore a lifelogging camera for up to three months. On top of it, we build <strong>LifeTrail</strong>, 1,327 multiple-choice questions spanning <strong>16 tasks in four capabilities</strong>: personalization, memory, proactive assistance, and multimodal grounding. Every question fixes an anchor time and allows only earlier records. An agentic pipeline expands human-written seed questions into grounded first-person questions, and each question passes cross-model validation and human review: users review the personalization and proactive questions built from their own records, and engineers review the rest.</p>
+<p>We evaluate memory systems and retrieval methods with three answer models. <strong>Retrieving the relevant records is the main bottleneck</strong>: memory systems that consolidate the history perform best, yet every setting remains at least 15 points below gold evidence. <strong>Agentic RAG improves factual recall over reranked multimodal RAG but lowers accuracy on personalization and updated facts.</strong> <strong>Proactive inference remains difficult even with gold evidence</strong>, and higher reasoning effort brings the largest gains on these questions. On the challenging <strong>LifeTrail-Hard</strong>, the strongest of 22 frontier models reaches <strong>74%</strong>, and higher reasoning effort helps more than a larger tool budget.</p>
 </section>
 
-<section id="board">
-  <p class="kicker rv">LifeTrail-Hard</p>
-  <h2 class="rv">The strongest of 22 frontier models reaches 74%</h2>
-  <p class="rv">100 questions that cover all 16 tasks, answered with Agentic RAG and up to 15 tool calls. Higher reasoning effort raises accuracy for most models, while raising the tool-call limit from 16 to 32 changes it by at most two points.</p>
-  <figure class="board rv" id="fig-board">
-    <div class="board-rows"></div>
-    <button class="more" type="button">Show all 22 models</button>
-    <figcaption>Best accuracy (%) of each model across its default and highest reasoning effort. Dashed names are open-weight models. Hover a row for details.</figcaption>
-  </figure>
+<section>
+<h2 id="lifeatlas">LifeAtlas: months of real life records</h2>
+<figure class="side-art"><img src="assets/art/hike.webp" alt="Painting of a hiker with a small backpack walking a mountain trail" loading="lazy"></figure>
+<p>LifeAtlas contains the histories of more than 150 users who wore a lifelogging camera between mid July and mid October 2026. Its basic unit is the <em>moment</em>, a continuous activity segment with photos, an audio transcript, a location, and timestamps. In total, LifeAtlas holds <strong>over 180k records, including over 95k moments that contain over 250k photos</strong>.</p>
+<ul class="kinds" aria-label="Record contents">
+  <li><svg class="ic"><use href="#i-camera"/></svg>photos</li>
+  <li><svg class="ic"><use href="#i-wave"/></svg>audio transcripts</li>
+  <li><svg class="ic"><use href="#i-pin"/></svg>locations</li>
+  <li><svg class="ic"><use href="#i-chat"/></svg>assistant chats</li>
+</ul>
+<p>Records are translated into English field by field, and a second model audits every translation for omissions and changed meanings before flagged strings are translated again. The photos in the paper's figures are generated replacements of the recorded ones, and the paintings on this page are generated illustrations, so no recorded photo appears here.</p>
+
+<figure class="post-figure paper wide" id="fig-corpus">
+  <img src="assets/figs/fig_corpus_stats.webp" alt="Six panels of corpus statistics: life domains, daily recording per user, moments per user, moment duration, question and option length, and gold evidence" loading="lazy" width="2000" height="1090">
+  <figcaption><span class="no" data-no="fig-corpus">Figure 2.</span> <b>Statistics of LifeAtlas and LifeTrail.</b> (a) Moments by life domain, grouped from their tags. (b) Moments recorded per day by each of the 154 users, with the most active users at the top. (c) Moments per user. (d) Moment duration. (e) Length of questions and options. (f) Gold records per question and their kinds.</figcaption>
+</figure>
+<p>The moments record ordinary days: home and self-care, work and study, and travel account for two thirds of them, and half last less than 45 minutes. Recording rates vary widely across users, so the history behind a question ranges from a few hundred to over a thousand moments. Questions rarely rest on a single record: <strong>86% cite two or more</strong>, and nearly nine in ten gold records are moments. Option length does not reveal the answer, since the options of 80% of questions differ in length by at most two words. Within one user's moments, the leading semantic components explain more of the variance than across all users: each life occupies a narrow part of the semantic space, so a memory system has to model the routines of one person rather than everyday activity in general.</p>
 </section>
 
-<section id="citation">
-  <p class="kicker rv">Citation</p>
-  <div class="cite rv"><button class="cite-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button><pre><code>@article{wang2026lifetrail,
-  title={LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces},
-  author={Wang, Zixuan and Yue, Dayu and Gui, Yilin and Zhou, Yufeng and Liu, Bocong and Liu, Miao},
-  year={2026}
+<section>
+<h2 id="benchmark">The LifeTrail benchmark</h2>
+<h3 id="task-definition">Task definition</h3>
+<p>Each user \(u\) has a history \(\mathcal{H}_u=\{r_i\}_{i=1}^{N_u}\), where a record \(r_i=(\tau_i,x_i)\) pairs its end time \(\tau_i\) with multimodal content \(x_i\), such as photos, an audio transcript, a location, or text. A question \(q=(u,t_q,x_q,\mathcal{O}_q)\) consists of an anchor time \(t_q\), a first-person request \(x_q\), and an option set \(\mathcal{O}_q\) with four options, or two for most should-disturb questions. A model \(f\) observes only the visible history \(\mathcal{H}_u^{&lt;t_q}=\{r_i\in\mathcal{H}_u:\tau_i&lt;t_q\}\) and selects</p>
+<div class="equation">\[\hat{o}_q=f\big(x_q,\mathcal{O}_q,\mathcal{H}_u^{&lt;t_q}\big)\in\mathcal{O}_q,\]<span>temporal access rule</span></div>
+<p>which is correct if it equals the reference option \(o_q^\ast\). The 16 tasks share this interface and differ in how the supporting records \(E_q\) determine \(o_q^\ast\).</p>
+<p><strong>Personalization</strong> asks for the option most consistent with the user's preferences and traits \(\theta_u\), \(o_q^\ast=\arg\max_{o\in\mathcal{O}_q}s(o;\theta_u)\), where \(\theta_u\) is inferred from many records in \(E_q\) rather than read from one. A hallucination probe embeds a preference that no visible record supports, and the correct option states that the history does not support it.</p>
+<p><strong>Memory</strong> asks for a fact stated in the history, \(o_q^\ast=g(E_q)\) with \(E_q\subseteq\mathcal{H}_u^{&lt;t_q}\), where \(E_q\) is one record for single-hop recall, a chain of records for multi-hop association, and all instances in a window for habit aggregation. For an updated fact, \(E_q=\{r_a,r_b\}\) with \(\tau_a&lt;\tau_b&lt;t_q\) and \(r_b\) revising \(r_a\), so the answer follows \(r_b\) and a distractor follows \(r_a\).</p>
+<p><strong>Proactive assistance</strong> asks for a decision at \(t_q\) from the recent context \(\mathcal{C}_q=\{r_i:t_q-\delta\le\tau_i&lt;t_q\}\) and the earlier history. Should-disturb decides whether to interrupt, message selection chooses the message that fits the context and the user, and next-behavior forecast asks for the activity of a held-out record after \(t_q\), which the model never observes.</p>
+<p><strong>Multimodal grounding</strong> asks for a detail determined by a photo whose text description is withheld (visual detail), by the record whose photo matches a query photo (image localization), or by an audio transcript (audio detail). Labels for memory, grounding, and forecasting follow directly from the records, whereas labels for personalization and the two proactive judgments are inferred from the user's behavior and confirmed by the user.</p>
+
+<h3 id="capabilities">Four capabilities, sixteen tasks</h3>
+<p>The four capabilities share the same histories and the same temporal access rule, so they can be compared for the same user. The examples below come from LifeTrail; select a capability to filter its question types in <a class="xref" href="#tab-types">Table 1</a>.</p>
+<div class="caps" role="list">
+  <button class="cap" type="button" role="listitem" data-cap="Personalization" style="--tone:var(--pers);--fill:var(--pers-fill)">
+    <img src="assets/art/hotpot.webp" alt="Painting of friends sharing a copper-pot hotpot" loading="lazy">
+    <span class="cap-name">Personalization</span><small>410 questions · 6 tasks</small>
+    <span class="q">“Which familiar meal would you put first for my relaxed get-together?”</span>
+    <span class="a"><svg class="ic"><use href="#i-check"/></svg>C: …copper-pot hotpot with sliced meat.</span>
+  </button>
+  <button class="cap" type="button" role="listitem" data-cap="Memory" style="--tone:var(--mem);--fill:var(--mem-fill)">
+    <img src="assets/art/desk.webp" alt="Painting of an office desk with a black motorcycle helmet on it" loading="lazy">
+    <span class="cap-name">Memory</span><small>430 questions · 4 tasks</small>
+    <span class="q">“What unusual item was on my office desk during my lunch break on August 13?”</span>
+    <span class="a"><svg class="ic"><use href="#i-check"/></svg>C: A black helmet.</span>
+  </button>
+  <button class="cap" type="button" role="listitem" data-cap="Proactive" style="--tone:var(--pro);--fill:var(--pro-fill)">
+    <img src="assets/art/gym.webp" alt="Painting of a person leaving a gym at blue hour" loading="lazy">
+    <span class="cap-name">Proactive</span><small>264 questions · 3 tasks</small>
+    <span class="q">“As I leave the gym at 8 p.m. on October 12, which reading message fits me best?”</span>
+    <span class="a"><svg class="ic"><use href="#i-check"/></svg>C: “…The Art of War's five factors…”</span>
+  </button>
+  <button class="cap" type="button" role="listitem" data-cap="Grounding" style="--tone:var(--gro);--fill:var(--gro-fill)">
+    <img src="assets/art/fan.webp" alt="Painting of a desk with a laptop and a small white fan" loading="lazy">
+    <span class="cap-name">Grounding</span><small>223 questions · 3 tasks</small>
+    <span class="q">“In my September 21 office photo, what was beside the open black laptop?”</span>
+    <span class="a"><svg class="ic"><use href="#i-check"/></svg>B: A small white fan with a round grille.</span>
+  </button>
+</div>
+
+<figure class="post-table" id="tab-types">
+  <figcaption><span class="no" data-no="tab-types">Table 1.</span> <b>Question types of LifeTrail.</b> A label is <em>grounded</em> when the cited records settle the answer, <em>inferred</em> when the answer is the best-supported reading of several observations, and <em>provisional</em> when it rests on a judgment that only the user can settle. The task column paraphrases the type-specific instruction to the author agent, and \(n\) is the number of questions.<button class="chip-reset" type="button" hidden>Show all types</button></figcaption>
+  <div class="table-scroll"><table class="data types"></table></div>
+</figure>
+
+<h3 id="comparison">Comparison with related benchmarks</h3>
+<p><a class="xref" href="#tab-compare">Table 2</a> places LifeTrail in the memory-ability framework of Guo et al.<sup class="cite" data-cite="guo2026seeing"><a href="#ref-guo2026seeing">23</a></sup> Cross-day association tests long-range evidence (LE); revised facts test state changes and conflicting memories (SC, CF); hallucination probes test unanswerable queries (UQ). Proactive tasks extend evaluation toward memory-grounded action (MA), and grounding tasks require visual or transcribed-audio evidence (CE). The closest benchmark in data and scale, ATM-Bench<sup class="cite" data-cite="mei2026atm"><a href="#ref-mei2026atm">24</a></sup>, poses 1,038 human-written questions over about four years of one person's photos, videos, and emails; LifeAtlas instead covers up to three months from more than 150 users, and LifeTrail evaluates preference inference and proactive assistance together with recall on the same histories. For 533 of the 1,327 questions, the earliest supporting record precedes the question by more than 60 days, and multiple-choice scoring is deterministic and needs no LLM judge.</p>
+<figure class="post-table" id="tab-compare">
+  <div class="table-scroll"><table class="data compare" data-cites="comparison"></table></div>
+  <figcaption><span class="no" data-no="tab-compare">Table 2.</span> <b>Comparison of LifeTrail with related benchmarks.</b> Columns follow the memory abilities of Guo et al.: cross-modal evidence (CE), long-range evidence (LE), state changes (SC), conflicting memories (CF), unanswerable queries (UQ), and memory-grounded action (MA), plus personalization (Pers.) and proactive assistance (Pro.). <span class="mk y">●</span> direct, <span class="mk p">◐</span> partial, <span class="mk n">○</span> no evaluation. Ground truth: answer (A), evidence records (E), timestamps (T), actions or states (S), rubric (R). † Not in the survey; marks follow our reading.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2 id="engine">Agentic data engine</h2>
+<p>Unchecked generation produces questions that are unsupported, ambiguous, or answerable without the user's history. The data engine grounds every question in sampled evidence and filters every candidate with independent agentic checks before human review (<a class="xref" href="#fig-pipeline">Figure 3</a>). It expands human-written seed questions and applies to other collections of personal records.</p>
+<figure class="post-figure paper wide" id="fig-pipeline">
+  <img src="assets/figs/fig_construction.webp" alt="Construction pipeline: evidence sampling, grounded authoring by a Codex author agent, multi-stage verification, and evaluation" loading="lazy" width="2000" height="982">
+  <figcaption><span class="no" data-no="fig-pipeline">Figure 3.</span> <b>The LifeTrail construction pipeline.</b> Task-specific samplers draw evidence packets from the records before an anchor time (1–2). An author agent writes a first-person question grounded in the packet, with human-written seed questions as style examples (3). Candidates pass local checks, blind review with cross-model validation, a counter-evidence audit, and human review (4–6). At evaluation, models see only the question, options, and earlier records (7).</figcaption>
+</figure>
+
+<h3 id="sampling">Grounded construction by evidence sampling</h3>
+<p>Construction starts from seed questions that we write in the first person, each with a note on what separates the correct option from its distractors. For each user and question type, a sampler builds evidence packets from the records before an anchor time: habit packets cover every moment of one activity in a week, updated-fact packets pair a statement with its later revision, forecast packets hold out the records of the next day, and multi-hop packets follow moments that share a person, place, or object in an entity graph. Proactive packets combine the last two days with earlier history, following ContextAgent<sup class="cite" data-cite="yang2025contextagent"><a href="#ref-yang2025contextagent">31</a></sup>.</p>
+<p>A Codex agent with GPT-6.1 Sol takes the seeds as examples of style and reasoning only and writes up to five first-person questions per packet, with the correct option and verbatim evidence quotes, or declines a packet that cannot support its type. Every distractor is plausible for the same user and comes with a rationale that cites the evidence against it.</p>
+
+<h3 id="verification">Multi-stage verification</h3>
+<ol class="gates">
+  <li><b>Local checks</b><span>Enforce the question format, the verbatim quotes, and the anchor-time rule.</span></li>
+  <li><b>Blind review and cross-model validation</b><span>A fresh GPT-6.1 Sol session receives the question, options, and permitted records without the reference answer. It must select the author's option and confirm that the answer is supported, unique, and not leaked. A strong model, GPT-6-Astra, and a weak model, GLM-5.3-Flash, then cross-validate every question to keep it difficult yet answerable.</span></li>
+  <li><b>Counter-evidence audit</b><span>Qwen3.8-Flash answers each surviving question from the user's full visible history. Records cited in its wrong answers are added as counter-evidence to a second blind review, which rejects the question if another option becomes defensible.</span></li>
+  <li><b>Human review</b><span>Personalization and proactive questions are subjective, so only the user can confirm the answer. Each user receives these questions in a questionnaire with a rejection option and endorses <strong>78.8%</strong> of the answers; only endorsed questions enter the benchmark, 674 from 150 users in LifeTrail. In-house engineers check every memory and grounding question for grounding, complete evidence, and temporal consistency.</span></li>
+</ol>
+
+<h3 id="selection">Question selection and LifeTrail-Hard</h3>
+<div class="funnel" aria-label="Question selection">
+  <div style="--w:100%"><b>5k+</b><span>accepted questions</span><small>168 users</small></div>
+  <div style="--w:72%"><b>1,327</b><span>LifeTrail</span><small>154 users · 16 tasks</small></div>
+  <div style="--w:46%"><b>100</b><span>LifeTrail-Hard</span><small>57 users · 16 tasks</small></div>
+</div>
+<p>The automated stages and harder rewrites yield over 5k accepted questions. The final selection balances user and task coverage and favors questions that GPT-6.1 Sol answers incorrectly in a difficulty screening, keeping 1,327 questions from 154 users. Because GPT-6.1 Sol writes and screens the questions, the benchmark is biased against it, and we exclude it from evaluation. The construction models come from three providers, and the strongest model on LifeTrail-Hard belongs to none of them. <strong>LifeTrail-Hard</strong> keeps the 100 questions from 57 users that most screening runs answer wrongly, covers all 16 tasks, and was frozen before the frontier runs.</p>
+</section>
+
+<section>
+<h2 id="results">Experiments</h2>
+<h3 id="setup">Setup</h3>
+<dl class="settings">
+  <dt>No evidence</dt><dd>The question and options only: the lower bound.</dd>
+  <dt>Memory methods</dt><dd>Query-agnostic. A-MEM<sup class="cite" data-cite="xu2025amem"><a href="#ref-xu2025amem">5</a></sup>, Mem0<sup class="cite" data-cite="chhikara2025mem0"><a href="#ref-chhikara2025mem0">4</a></sup>, and MemFit<sup class="cite" data-cite="piehl2026memfit"><a href="#ref-piehl2026memfit">6</a></sup> build a memory from the visible records before any question is asked; A-MEM and Mem0 return the ten memories closest to the question.</dd>
+  <dt>RAG methods</dt><dd>Query-aware, retrieving the original records for each question. Naive RAG returns ten records ranked by text and photo-caption embeddings, with their photos. Multimodal RAG ranks records with fused text-image embeddings<sup class="cite" data-cite="li2026qwen3vlembedding"><a href="#ref-li2026qwen3vlembedding">32</a></sup>, without or with reranking. Agentic RAG searches moments and opens records within 15 tool calls.</dd>
+  <dt>Gold evidence</dt><dd>The reference records with their photos: the upper bound.</dd>
+</dl>
+<p>The full 1,327-question evaluation uses Qwen3.8-Flash and DeepSeek-V4.1-Flash without thinking, and GPT-6 Luna with medium thinking, all at temperature 0. On LifeTrail-Hard, we compare 22 models from 11 providers at their default and highest reasoning efforts and report their cost, following Collaborative Intelligence<sup class="cite" data-cite="wu2026collabint"><a href="#ref-wu2026collabint">33</a></sup>. Every retrieved item is checked against the anchor-time rule before the answer call, and empty or unparseable responses count as wrong. Overall accuracies on LifeTrail have 95% bootstrap intervals within ±2.7 points. Because most should-disturb questions have two options, the chance level of proactive inference is 36.1%, compared with 25% for the other task groups.</p>
+
+<h3 id="main-results">Main results</h3>
+<figure class="post-table wide" id="tab-main">
+  <figcaption><span class="no" data-no="tab-main">Table 3.</span> <b>Main results on LifeTrail.</b> Accuracy (%) from no evidence (lower bound) to gold evidence (upper bound). Memory methods build a query-agnostic memory, and RAG methods retrieve records for each question (MM: multimodal). Memory Hallu. holds the updated facts. Qwen and DeepSeek are Qwen3.8-Flash and DeepSeek-V4.1-Flash without thinking, and Luna is GPT-6 Luna with medium thinking. Shaded cells are the best in each column between the two bounds for each answer model; <span class="up">▲</span>/<span class="down">▼</span> mark Agentic RAG at least 8 points above or below MM RAG w/ rerank. Input is the average input tokens per question, including the search calls of Agentic RAG.</figcaption>
+  <div class="seg" role="tablist" aria-label="Answer model">
+    <button type="button" role="tab" data-answerer="all" aria-selected="true">All answerers</button>
+    <button type="button" role="tab" data-answerer="Qwen" aria-selected="false">Qwen3.8-Flash</button>
+    <button type="button" role="tab" data-answerer="DeepSeek" aria-selected="false">DeepSeek-V4.1-Flash</button>
+    <button type="button" role="tab" data-answerer="Luna" aria-selected="false">GPT-6 Luna</button>
+  </div>
+  <div class="table-scroll"><table class="data main" data-cites="main"></table></div>
+</figure>
+
+<figure class="post-figure chart" id="fig-bounds">
+  <div class="bounds"></div>
+  <figcaption><span class="no" data-no="fig-bounds">Figure 4.</span> <b>Every method stays far below gold evidence.</b> Overall accuracy (%) of each memory and RAG method for the three answer models. The shaded band runs from the model's no-evidence accuracy to its gold-evidence accuracy, and the ring marks its best method.</figcaption>
+</figure>
+
+<div class="finding">
+  <p class="finding-k">Finding 1</p>
+  <p class="finding-h">Locating the relevant records, not answering from them, is the bottleneck.</p>
+</div>
+<p>For each answer model, the highest overall accuracy comes from A-MEM or Mem0, yet every memory and RAG method stays at least 15 points below gold evidence (<a class="xref" href="#fig-bounds">Figure 4</a>). Retrieval recall is low: Multimodal RAG with reranking returns 20.1% of the gold records in its top ten, and the Qwen3.8-Flash agent opens 31.1%. Among the RAG methods, Naive RAG reaches the highest overall accuracy for all three answer models while passing more context, 13.5k input tokens per question to Qwen3.8-Flash against 5.8k for Multimodal RAG with reranking. Context size alone does not explain the ranking: Mem0 passes three times the tokens of A-MEM and scores 2.5 points lower, and Agentic RAG reads 228.9k tokens and scores below Naive RAG.</p>
+
+<div class="finding">
+  <p class="finding-k">Finding 2</p>
+  <p class="finding-h">A stronger answer model gains by using the evidence better.</p>
+</div>
+<p>GPT-6 Luna with medium thinking exceeds both flash models by 8 to 16 points overall under every memory method and non-agentic RAG method. Without evidence, the three models differ by at most 6 points, so the stronger model gains by using the evidence better. Agentic RAG is the only method on which Luna does not lead, 18 points below its own A-MEM result: searching for evidence is a different skill from answering with it, and it improves with reasoning effort.</p>
+
+<div class="finding">
+  <p class="finding-k">Finding 3</p>
+  <p class="finding-h">Query-agnostic memory and query-aware retrieval lead on different capabilities.</p>
+</div>
+<p>The best memory method exceeds Agentic RAG by 4 to 18 points overall. Against Multimodal RAG with reranking, Agentic RAG improves memory recall and visual grounding for all three answer models but lowers accuracy on personalization and on updated facts (<a class="xref" href="#fig-delta">Figure 5</a>); on updated facts, A-MEM and Mem0 exceed it by 16 to 31 points. The difference follows from when the history is organized. A recall or grounding question needs a few records that match its keywords, whereas a preference is spread over many records and an updated fact requires the later of two conflicting records. A-MEM links related notes and Mem0 merges each new fact into the existing ones while the memory is built, so the aggregation and the update are complete before the question arrives; the agent must do both within its tool budget. Fact compression lowers overall accuracy on dialogue histories<sup class="cite" data-cite="wu2025longmemeval"><a href="#ref-wu2025longmemeval">15</a></sup>, but it helps on lifelogs, which spread one preference over many records.</p>
+<figure class="post-figure chart" id="fig-delta">
+  <div class="delta"></div>
+  <figcaption><span class="no" data-no="fig-delta">Figure 5.</span> <b>What agentic search gains and loses.</b> Accuracy of Agentic RAG minus Multimodal RAG with reranking (points) on each task group, for the three answer models. Rows follow the columns of <a class="xref" href="#tab-main">Table 3</a>.</figcaption>
+</figure>
+
+<div class="finding">
+  <p class="finding-k">Finding 4</p>
+  <p class="finding-h">Proactive inference requires reasoning beyond the evidence.</p>
+</div>
+<p>Proactive inference covers should-disturb and next-behavior forecast. It is the only task group on which gold evidence leaves accuracy low: Qwen3.8-Flash and DeepSeek-V4.1-Flash stay below its 36.1% chance level, and only GPT-6 Luna with medium thinking exceeds it. These questions ask what the user will do or accept next, which no record states. With Agentic RAG, thinking at xhigh raises the proactive accuracy of Qwen3.8-Flash by <strong>26.9 points</strong>, the largest gain of any capability, and improves every task group (<a class="xref" href="#fig-radar">Figure 6</a>). The gain comes from should-disturb, which rises from 35.3% to 86.6%, so its user-endorsed labels are recoverable from the history. Next-behavior forecast stays at 21.8%: its label is the user's recorded next activity, which the history only partly determines.</p>
+<figure class="post-figure paper narrow" id="fig-radar">
+  <img src="assets/figs/fig_thinking_radar.webp" alt="Task taxonomy rings with a radar of Qwen3.8-Flash accuracy with thinking off and at xhigh" loading="lazy" width="1200" height="827">
+  <figcaption><span class="no" data-no="fig-radar">Figure 6.</span> <b>Task taxonomy and the effect of reasoning.</b> The rings show the four capabilities (inner), the nine task groups of <a class="xref" href="#tab-main">Table 3</a> (middle), and the 16 tasks with their question counts (outer). The radar gives the accuracy of Qwen3.8-Flash with Agentic RAG on each task group, with thinking off (47.8 overall) and at xhigh reasoning effort (60.6).</figcaption>
+</figure>
+<figure class="post-figure paper wide" id="fig-traces">
+  <img src="assets/figs/fig_examples.webp" alt="Two agent traces comparing thinking off and xhigh thinking on a multi-hop recall question and a lifestyle preference question" loading="lazy" width="2000" height="1013">
+  <figcaption><span class="no" data-no="fig-traces">Figure 7.</span> <b>Agentic RAG traces.</b> The Qwen3.8-Flash agent with thinking off and at xhigh. Top: multi-hop recall. Without thinking, the agent spends nine of its 15 calls on an unrecorded period, whereas at xhigh it reconstructs the trip from two connecting moments. Bottom: lifestyle preference. The preference is stated only in memory entries outside the search index, and only the xhigh agent opens enough moments to recover it.</figcaption>
+</figure>
+
+<h3 id="hard">LifeTrail-Hard: 22 frontier models</h3>
+<p>On LifeTrail-Hard, every model answers with Agentic RAG and a limit of 15 tool calls. The strongest model, the open-weight <strong>Kimi K3.1 Pro, answers 74%</strong> of the questions (<a class="xref" href="#fig-board">Figure 8</a>). As in MCP-Persona<sup class="cite" data-cite="wang2026mcppersona"><a href="#ref-wang2026mcppersona">34</a></sup>, accuracy does not follow cost (<a class="xref" href="#fig-pareto">Figure 9</a>): Claude Opus 5.5 at max effort costs about seven times as much as GPT-5.6 Sol at medium effort for the same accuracy.</p>
+<figure class="post-figure chart" id="fig-board">
+  <div class="board"><div class="board-rows"></div><button class="more" type="button">Show all 22 models</button></div>
+  <figcaption><span class="no" data-no="fig-board">Figure 8.</span> <b>LifeTrail-Hard leaderboard.</b> Accuracy (%) with Agentic RAG at the API default reasoning effort (deep bar) and at the highest effort run (pale bar). Dashed outlines mark open-weight models. GPT-6.1 Sol wrote and screened the questions and is excluded. Hover a row for its settings and cost.</figcaption>
+</figure>
+<figure class="post-figure chart" id="fig-pareto">
+  <div class="pareto"></div>
+  <figcaption><span class="no" data-no="fig-pareto">Figure 9.</span> <b>Accuracy versus cost on LifeTrail-Hard.</b> Cost is the average list price per question (USD, log scale). Plain logos mark each model's default effort and ringed logos its highest effort; the dashed line is the Pareto frontier. gpt-oss-120b, which reaches at most 12%, is omitted. Hover a logo for details.</figcaption>
+</figure>
+
+<h3 id="effort">Reasoning effort and tool budget</h3>
+<p>Higher reasoning effort raises accuracy for most models (<a class="xref" href="#tab-effort">Table 4</a>), mainly by turning unanswered questions into answers: from low to xhigh effort, GPT-6 Luna answers 37 more questions correctly. Raising the tool-call limit from 16 to 32 changes accuracy by at most two points, while a budget of four calls costs 10 to 16 points at the highest effort, so <strong>the agent is limited by reasoning, not by its tool budget</strong> (<a class="xref" href="#fig-scaling">Figure 10</a>). At xhigh, Qwen3.8-Flash halves its tool calls on the full benchmark, and its traces show a more selective search (<a class="xref" href="#fig-traces">Figure 7</a>). More output tokens bring higher accuracy within a model but not across models, since the strongest models answer with a fraction of the tokens that weaker models spend.</p>
+<figure class="post-table" id="tab-effort">
+  <div class="table-scroll"><table class="data effort"></table></div>
+  <figcaption><span class="no" data-no="tab-effort">Table 4.</span> <b>Reasoning effort across models on LifeTrail-Hard.</b> Accuracy (%) with Agentic RAG. Bold marks the best setting of each model, the highlight the best overall, and underlining the API default; – marks settings not offered or not run. Gain is the best score minus the score at the lowest setting, and cost is the list price per question (USD) at the best setting. Each score has a 95% interval of about ±10 points. § Mean of a medium-request run (76) and a max-request run (74), with unrecorded provider effort and no listed price. ‡ Run under the provider's historical <code>deepseek-flash</code> alias, whose mapping to DeepSeek-V4.1-Flash was not recorded.</figcaption>
+</figure>
+<figure class="post-figure paper wide" id="fig-scaling">
+  <img src="assets/figs/fig_scaling.webp" alt="Three panels of test-time scaling: accuracy by reasoning effort, by tool-call limit, and by output tokens" loading="lazy" width="2000" height="594">
+  <figcaption><span class="no" data-no="fig-scaling">Figure 10.</span> <b>Test-time scaling on LifeTrail-Hard.</b> All models use Agentic RAG. Letters identify the models listed on the right, and larger dots mean higher reasoning effort. Left: accuracy of each model from its lowest to its highest effort. Middle: accuracy as the tool-call limit grows from 4 to 32. Right: accuracy against output tokens per question.</figcaption>
+</figure>
+
+<h3 id="per-type">Per-type results</h3>
+<p>Comparing the answers of the same model with no evidence, in a given setting, and with gold evidence<sup class="cite" data-cite="guo2026seeing"><a href="#ref-guo2026seeing">23</a></sup> separates what retrieval adds from what reasoning loses. Compared with Multimodal RAG with reranking, Agentic RAG overturns two to three times as many personalization answers that were correct without evidence, while the share of errors that gold evidence would recover stays nearly unchanged: its personalization loss comes from how the retrieved records are weighed, not from missing evidence. On proactive questions, errors that gold evidence would recover stay below 14% in every setting, so better retrieval alone does not close this gap.</p>
+<figure class="post-figure paper wide" id="fig-typeheat">
+  <img src="assets/figs/fig_typeheat.webp" alt="Heatmap of accuracy on the 16 question types under six evidence settings for two answer models" loading="lazy" width="2000" height="1105">
+  <figcaption><span class="no" data-no="fig-typeheat">Figure 11.</span> <b>Accuracy on each question type.</b> Accuracy (%) of six evidence settings on the 16 question types for Qwen3.8-Flash and DeepSeek-V4.1-Flash without thinking; \(n\) is the number of questions of each type. None, Textual, MM RAG, Rerank, Agentic, and Gold denote no evidence, textual memory (daily and weekly summaries and memory entries), Multimodal RAG without and with reranking, Agentic RAG, and gold evidence.</figcaption>
+</figure>
+<p>Should-disturb, next-behavior forecast, and habit aggregation remain hard even with gold evidence, because their answers rest on the user's own endorsement, on the activity the user recorded next, or on every moment of a window. Agentic RAG surpasses reranked retrieval on single-hop recall and visual details, where one targeted search finds the record, but falls behind it on communication preference, scenario advice, and updated facts, which draw on many records or on the latest of several. Textual memory performs best on lifestyle preference, since daily summaries and memory entries describe routines across many days.</p>
+</section>
+
+<section>
+<h2 id="limitations">Limitations and broader impact</h2>
+<ul class="plain">
+  <li>LifeAtlas comes from 154 users who wore one kind of camera for up to 91 days, so it covers a narrow slice of ages, places, and routines. The camera records what is in front of the wearer, so much of a life, such as what happens on a phone or in private, is missing.</li>
+  <li>Audio is available as transcripts and summaries, so audio questions test details in the transcribed record; speaker identity and acoustic memory fall outside the modalities of LifeAtlas.</li>
+  <li>Each history is frozen and queried at fixed anchor times, so LifeTrail tests whether stored experience is found and used, not whether a memory system improves its own way of storing and retrieving during deployment.</li>
+  <li>Questions are written by a language model from real records and checked by other models, which may share blind spots; every question is therefore also validated by two further models and passes human review.</li>
+  <li>LifeTrail-Hard has only 100 questions, so each score on it carries a 95% interval of about ±10 points. Both sets favor questions that screening agents answered wrongly, so their absolute accuracies are lower than those of questions drawn at random from the same lives. Assistant products with a built-in memory and systems trained on the user's own records are not evaluated.</li>
+</ul>
+<p>The capabilities LifeTrail measures serve users directly: an assistant that follows a withdrawn request or a changed habit respects the user's latest intent, and the hallucination probes and should-disturb questions reward restraint. The same capabilities carry risks. An assistant that remembers months of a person's life could be repurposed for surveillance or profiling, proactive messages could steer behavior instead of helping, and lifelogs carry a risk of re-identification through routines and places. We encourage memory systems that keep personal data under the user's control, for example on the device, and that let users inspect, correct, and delete what the assistant remembers.</p>
+</section>
+
+<section>
+<h2 id="conclusion">Conclusion</h2>
+<p>We present LifeAtlas, real-world multimodal life records from more than 150 users over up to three months, and LifeTrail, 1,327 multiple-choice questions on personalization, memory, proactive assistance, and multimodal grounding, with the more challenging LifeTrail-Hard. Evaluating memory methods, RAG methods, and frontier models under controlled reasoning effort and tool budgets, we find that (1) retrieving relevant records from months of history is the main bottleneck; (2) query-agnostic memory outperforms agentic retrieval on personalization and updated facts, whereas agentic retrieval improves factual recall, suggesting the two are complementary; and (3) proactive assistance requires reasoning beyond the gold evidence. These findings point to memory architectures that combine persistent user modeling with on-demand retrieval, retrieval aware of temporal and multimodal structure, and models that reason about what a user needs.</p>
+</section>
+
+<section>
+<h2 id="references">References</h2>
+<!-- references:start -->
+<ol class="refs">
+<li id="ref-yao2023react">Shunyu Yao, Jeffrey Zhao, Dian Yu, et al. <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>. <i>Int. Conf. Learn. Represent.</i>, 2023.</li>
+<li id="ref-li2025searcho1">Xiaoxi Li, Guanting Dong, Jiajie Jin, et al. <a href="https://arxiv.org/abs/2501.05366">Search-o1: Agentic Search-Enhanced Large Reasoning Models</a>. <i>Proceedings of the Conference on Empirical Methods in Natural Language Processing</i>, 2025.</li>
+<li id="ref-packer2023memgpt">Charles Packer, Sarah Wooders, Kevin Lin, et al. <a href="https://arxiv.org/abs/2310.08560">MemGPT: Towards LLMs as Operating Systems</a>. <i>arXiv preprint arXiv:2310.08560</i>, 2023.</li>
+<li id="ref-chhikara2025mem0">Prateek Chhikara, Dev Khant, Saket Aryan, et al. <a href="https://arxiv.org/abs/2504.19413">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</a>. <i>European Conference on Artificial Intelligence (ECAI)</i>, 2025.</li>
+<li id="ref-xu2025amem">Wujiang Xu, Zujie Liang, Kai Mei, et al. <a href="https://arxiv.org/abs/2502.12110">A-MEM: Agentic Memory for LLM Agents</a>. <i>Adv. Neural Inform. Process. Syst.</i>, 2025.</li>
+<li id="ref-piehl2026memfit">Mitchell Piehl, Muchao Ye. <a href="https://arxiv.org/abs/2610.00872">MemFit: Efficient Long-Term Agentic Memory</a>. <i>arXiv preprint arXiv:2610.00872</i>, 2026.</li>
+<li id="ref-chen2024videollmonline">Joya Chen, Zhaoyang Lv, Shiwei Wu, et al. <a href="https://arxiv.org/abs/2406.11816">VideoLLM-online: Online Video Large Language Model for Streaming Video</a>. <i>IEEE Conf. Comput. Vis. Pattern Recog.</i>, 2024.</li>
+<li id="ref-lu2025proactiveagent">Yaxi Lu, Shenzhi Yang, Cheng Qian, et al. <a href="https://arxiv.org/abs/2410.12361">Proactive Agent: Shifting LLM Agents from Reactive Responses to Active Assistance</a>. <i>Int. Conf. Learn. Represent.</i>, 2025.</li>
+<li id="ref-liao2026proactegomem">Ruotong Liao, Meikel Kokowski, Xiaoxiao Sun, et al. <a href="https://arxiv.org/abs/2610.30089">ProactEgoMem: Benchmarking Proactive Memory in Streaming Egocentric Video</a>. <i>arXiv preprint arXiv:2610.30089</i>, 2026.</li>
+<li id="ref-gemmell2006mylifebits">Jim Gemmell, Gordon Bell, Roger Lueder. MyLifeBits: A Personal Database for Everything. <i>Communications of the ACM</i>, 2006.</li>
+<li id="ref-gurrin2014lifelogging">Cathal Gurrin, Alan F. Smeaton, Aiden R. Doherty. LifeLogging: Personal Big Data. <i>Foundations and Trends in Information Retrieval</i>, 2014.</li>
+<li id="ref-grauman2022ego4d">Kristen Grauman, Andrew Westbury, Eugene Byrne, et al. <a href="https://arxiv.org/abs/2110.07058">Ego4D: Around the World in 3,000 Hours of Egocentric Video</a>. <i>IEEE Conf. Comput. Vis. Pattern Recog.</i>, 2022.</li>
+<li id="ref-yang2025egolife">Jingkang Yang, Shuai Liu, Hongming Guo, et al. <a href="https://arxiv.org/abs/2503.03803">EgoLife: Towards Egocentric Life Assistant</a>. <i>IEEE Conf. Comput. Vis. Pattern Recog.</i>, 2025.</li>
+<li id="ref-maharana2024locomo">Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, et al. <a href="https://arxiv.org/abs/2402.17753">Evaluating Very Long-Term Conversational Memory of LLM Agents</a>. <i>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i>, 2024.</li>
+<li id="ref-wu2025longmemeval">Di Wu, Hongwei Wang, Wenhao Yu, et al. <a href="https://arxiv.org/abs/2410.10813">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</a>. <i>Int. Conf. Learn. Represent.</i>, 2025.</li>
+<li id="ref-du2024perltqa">Yiming Du, Hongru Wang, Zhengyi Zhao, et al. <a href="https://aclanthology.org/2024.sighan-1.18/">PerLTQA: A Personal Long-Term Memory Dataset for Memory Classification, Retrieval, and Fusion in Question Answering</a>. <i>Proceedings of the 10th SIGHAN Workshop on Chinese Language Processing (SIGHAN-10)</i>, 2024.</li>
+<li id="ref-jiang2025personamem">Bowen Jiang, Zhuoqun Hao, Young-Min Cho, et al. <a href="https://arxiv.org/abs/2504.14225">Know Me, Respond to Me: Benchmarking LLMs for Dynamic User Profiling and Personalized Responses at Scale</a>. <i>Conference on Language Modeling (COLM)</i>, 2025.</li>
+<li id="ref-jiang2026personamemv3">Bowen Jiang, Yuan Yuan, Zhuoqun Hao, et al. <a href="https://arxiv.org/abs/2608.21381">PersonaMem-v3: Toward Omni-Platform Personal Intelligence for Holistic User Understanding, Recommendation, and Agentic Tasks</a>. <i>arXiv preprint arXiv:2608.21381</i>, 2026.</li>
+<li id="ref-nie2026personavlm">Chang Nie, Chaoyou Fu, Yifan Zhang, et al. <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Nie_PersonaVLM_Long-Term_Personalized_Multimodal_LLMs_CVPR_2026_paper.html">PersonaVLM: Long-Term Personalized Multimodal LLMs</a>. <i>IEEE Conf. Comput. Vis. Pattern Recog.</i>, 2026.</li>
+<li id="ref-mangalam2023egoschema">Karttikeya Mangalam, Raiymbek Akshulakov, Jitendra Malik. <a href="https://arxiv.org/abs/2308.09126">EgoSchema: A Diagnostic Benchmark for Very Long-form Video Language Understanding</a>. <i>Adv. Neural Inform. Process. Syst.</i>, 2023.</li>
+<li id="ref-chandrasegaran2024hourvideo">Keshigeyan Chandrasegaran, Agrim Gupta, Lea M. Hadzic, et al. <a href="https://arxiv.org/abs/2411.04998">HourVideo: 1-Hour Video-Language Understanding</a>. <i>Adv. Neural Inform. Process. Syst.</i>, 2024.</li>
+<li id="ref-chen2026egomonth">Weitao Chen, Jiaxin Hu, Tianyidan Xie, et al. <a href="https://arxiv.org/abs/2608.13113">EgoMonth: A Month-Level Egocentric Video Benchmark for Long-Term Spatiotemporal Memory</a>. <i>arXiv preprint arXiv:2608.13113</i>, 2026.</li>
+<li id="ref-guo2026seeing">Minghao Guo, Qingyue Jiao, Xiujin Liu, et al. <a href="https://arxiv.org/abs/2610.19366">Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory</a>. <i>arXiv preprint arXiv:2610.19366</i>, 2026.</li>
+<li id="ref-mei2026atm">Jingbiao Mei, Jinghong Chen, Guangyu Yang, et al. <a href="https://arxiv.org/abs/2603.01990">According to Me: Long-Term Personalized Referential Memory QA</a>. <i>arXiv preprint arXiv:2603.01990</i>, 2026.</li>
+<li id="ref-jiang2025memoryqa">Hongda Jiang, Xinyuan Zhang, Siddhant Garg, et al. <a href="https://aclanthology.org/2025.emnlp-main.1234/">Memory-QA: Answering Recall Questions Based on Multimodal Memories</a>. <i>Proceedings of the Conference on Empirical Methods in Natural Language Processing</i>, 2025.</li>
+<li id="ref-bei2026memgallery">Yuanchen Bei, Tianxin Wei, Xuying Ning, et al. Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents. <i>Annual Meeting of the Association for Computational Linguistics (ACL)</i>, 2026.</li>
+<li id="ref-guo2026memeye">Minghao Guo, Qingyue Jiao, Zeru Shi, et al. <a href="https://arxiv.org/abs/2605.15128">MemEye: A Visual-Centric Evaluation Framework for Multimodal Agent Memory</a>. <i>arXiv preprint arXiv:2605.15128</i>, 2026.</li>
+<li id="ref-wang2026sember">Xiaodong Wang, Xuanyi Zhao, Pedro Rodriguez, et al. <a href="https://arxiv.org/abs/2607.02689">S-EMBER: A Large-Scale Benchmark for Streaming Egocentric Memory Retrieval</a>. <i>arXiv preprint arXiv:2607.02689</i>, 2026.</li>
+<li id="ref-chen2026knowubench">Tongbo Chen, Zhengxi Lu, Zhan Xu, et al. <a href="https://arxiv.org/abs/2604.08455">KnowU-Bench: Towards Interactive, Proactive, and Personalized Mobile Agent Evaluation</a>. <i>arXiv preprint arXiv:2604.08455</i>, 2026.</li>
+<li id="ref-yu2026memora">Zihao Yu, Xiu Yuan, Chongjie Zhang. <a href="https://arxiv.org/abs/2607.14252">MEMORA: Embodied Action Memory from Egocentric Videos for Reasoning and Planning</a>. <i>Findings of the Association for Computational Linguistics: EMNLP</i>, 2026.</li>
+<li id="ref-yang2025contextagent">Bufang Yang, Lilin Xu, Liekang Zeng, et al. <a href="https://arxiv.org/abs/2505.14668">ContextAgent: Context-Aware Proactive LLM Agents with Open-World Sensory Perceptions</a>. <i>Adv. Neural Inform. Process. Syst.</i>, 2025.</li>
+<li id="ref-li2026qwen3vlembedding">Mingxin Li, Yanzhao Zhang, Dingkun Long, et al. <a href="https://arxiv.org/abs/2601.04720">Qwen3-VL-Embedding and Qwen3-VL-Reranker: A Unified Framework for State-of-the-Art Multimodal Retrieval and Ranking</a>. <i>arXiv preprint arXiv:2601.04720</i>, 2026.</li>
+<li id="ref-wu2026collabint">Sean Wu, Aneesh Pappu, Jiaru Zou, et al. <a href="https://arxiv.org/abs/2611.02633">Measuring AI Agents as Teammates with Collaborative Intelligence</a>. <i>arXiv preprint arXiv:2611.02633</i>, 2026.</li>
+<li id="ref-wang2026mcppersona">Wenhao Wang, Peizhi Niu, Gongyi Zou, et al. <a href="https://arxiv.org/abs/2606.02470">MCP-Persona: Benchmarking LLM Agents on Real-World Personal Applications via Environment Simulation</a>. <i>International Conference on Machine Learning (ICML)</i>, 2026.</li>
+</ol>
+<!-- references:end -->
+</section>
+
+<section>
+<h2 id="citation">Citation</h2>
+<div class="bibtex"><button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button><pre><code>@misc{wang2026lifetrail,
+  title        = {{LifeTrail}: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces},
+  author       = {Wang, Zixuan and Yue, Dayu and Gui, Yilin and Zhou, Yufeng and Liu, Bocong and Liu, Miao},
+  year         = {2026},
+  howpublished = {\url{https://wangzixuan-looki.github.io/lifetrail.github.io/}}
 }</code></pre></div>
 </section>
 
+</div>
 </article>
 </main>
 
 <footer class="site-footer">
-  <img src="assets/logos/looki.png" alt="Looki" class="foot-logo">
-  <img src="assets/logos/tsinghua_collegeai.png" alt="College of AI, Tsinghua University" class="foot-logo thu">
-  <span>Illustrations on this page are generated images.</span>
+  <img src="assets/logos/looki.png" alt="Looki" class="foot-logo mono">
+  <img src="assets/logos/tsinghua_collegeai.png" alt="College of AI, Tsinghua University" class="foot-logo thu mono">
+  <p>The copyright of this work belongs to Looki Tech Limited. Looki Tech Limited reserves the right of final interpretation of this work and all rights to the release of benchmark dataset. The paintings on this page are generated illustrations.</p>
 </footer>
 
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
